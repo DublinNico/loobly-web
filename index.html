@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- lang tells browsers and screen readers this is Irish English -->
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes phones use their real width instead of a shrunken desktop page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title shows in the browser tab; the description can show in search results -->
+  <title>Loobly: Get to know your gut</title>
+  <meta name="description" content="Loobly is a private Android app for tracking stool, food, heartburn, water and mood. Coming soon. Join the waitlist.">
+  <!-- The favicon is the small picture in the browser tab -->
+  <link rel="icon" href="assets/svg/gus/gus-happy.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- "wrap" is the shared container that lines every section up (see css/styles.css) -->
+  <header class="site-header wrap">
+    <div class="logo">
+      <!-- alt="" means decorative: the wordmark beside it already says "Loobly" -->
+      <img class="logo-gus" src="assets/svg/gus/gus-happy.svg" alt="" width="36" height="35">
+      <img class="logo-name" src="assets/svg/brand/wordmark-ink.svg" alt="Loobly" width="96" height="40">
+    </div>
+    <!-- Links starting with # jump to the element with that id further down this page -->
+    <nav class="site-nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#track">Features</a>
+      <a href="#private">Privacy</a>
+      <a class="button button-outline" href="#join">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO: the first screen -->
+    <div class="hero wrap">
+      <div class="intro">
+        <h1>Get to know your gut</h1>
+        <p class="lead">Loobly is a private Android app for tracking stool, food, heartburn, water and mood. It's coming soon.</p>
+        <div class="actions">
+          <a class="button" href="#join">Join the waitlist</a>
+          <a class="button button-outline" href="#how">How it works</a>
+        </div>
+        <!-- Confirm before launch: is this still exact if the app has optional AI tips? -->
+        <p class="small">Your logs stay on your phone.</p>
+      </div>
+      <div class="gus-panel">
+        <!-- The animation is inside the SVG file. It plays once and stops in under 5 seconds. -->
+        <img class="gus" src="assets/images/gus-animated-short.svg" alt="Gus, a smiling green kidney bean with a little sprout on top, waving with both arms" width="296" height="284">
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS: aria-labelledby names the section after its heading for screen readers -->
+    <section class="section band" id="how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading">How it works</h2>
+        <!-- <ol> is an ordered list. The CSS draws the number tiles. role="list" keeps Safari
+             announcing it as a list after the CSS removes the default numbers. -->
+        <ol class="steps" role="list">
+          <li>
+            <h3>Log your day</h3>
+            <p>Note your stool, food, heartburn, water and mood.</p>
+          </li>
+          <li>
+            <h3>See it together</h3>
+            <p>Everything you log is kept in one place.</p>
+          </li>
+          <li>
+            <h3>Spot patterns</h3>
+            <p>Loobly helps you spot patterns in what you log.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHAT YOU CAN TRACK, then PRIVATE BY DESIGN -->
+    <div class="section wrap">
+      <section class="track" id="track" aria-labelledby="track-heading">
+        <div class="track-intro">
+          <img src="assets/svg/gus/gus-thinking.svg" alt="" width="120" height="118">
+          <div>
+            <h2 id="track-heading">What you can track</h2>
+            <p>Five everyday things, all in one app.</p>
+          </div>
+        </div>
+        <ul class="track-list" role="list">
+          <li><img src="assets/svg/icons/log-stool.svg" alt="" width="32" height="32">Stool</li>
+          <li><img src="assets/svg/icons/log-meal.svg" alt="" width="32" height="32">Food</li>
+          <li><img src="assets/svg/icons/log-heartburn.svg" alt="" width="32" height="32">Heartburn</li>
+          <li><img src="assets/svg/icons/log-water.svg" alt="" width="32" height="32">Water</li>
+          <li><img src="assets/svg/icons/log-mood.svg" alt="" width="32" height="32">Mood</li>
+        </ul>
+      </section>
+
+      <section class="private" id="private" aria-labelledby="private-heading">
+        <svg class="private-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <div>
+          <h2 id="private-heading">Private by design</h2>
+          <p>Your logs stay on your phone.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- WAITLIST -->
+    <section class="section join" id="join" aria-labelledby="join-heading">
+      <div class="wrap join-inner">
+        <div>
+          <h2 id="join-heading">Be first to meet Gus</h2>
+          <p>Join the waitlist and we'll email you once, when Loobly launches on Android.</p>
+        </div>
+
+        <!-- PREVIEW ONLY: this form sends nothing. In step 4, connect the waitlist service,
+             remove onsubmit and give the input a name. Don't publish the site before then. -->
+        <form onsubmit="return false">
+          <div>
+            <!-- "for" matches the input's id, so clicking the label focuses the field -->
+            <label for="email">Email address</label>
+            <!-- type="email" gives phones an @ keyboard and lets the browser check the address -->
+            <input type="email" id="email" autocomplete="email" required aria-describedby="join-note">
+          </div>
+          <button class="button" type="submit">Join the waitlist</button>
+          <div class="small">
+            <p id="join-note">You'll also get a short email asking you to confirm your address.</p>
+            <p>Read our <a href="privacy.html">privacy notice</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Loobly isn't medical advice. If you're worried about symptoms, talk to your GP.</p>
+    <p><a href="privacy.html">Privacy notice</a></p>
+    <p>Contact: [PLACEHOLDER: contact email]</p>
+  </footer>
+
+</body>
+</html>

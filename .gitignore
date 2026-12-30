@@ -1,0 +1,17 @@
+# Files listed here stay on this computer and are never committed
+
+# Design reference only: shows unreleased app features
+assets/loobly-wireframes/
+
+# Secrets
+.env
+.env.*
+
+# Exported waitlist data
+*.csv
+
+# Clutter from Windows, macOS and VS Code
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

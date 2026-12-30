@@ -1,0 +1,617 @@
+/* ---------- Font ----------
+   One "variable" font file covers every weight from 400 to 900.
+   swap = show a system font until Nunito has loaded, so text is never invisible. */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables: change colours, sizes and spacing here ----------
+   Use one with var(--name). rem is relative to the reader's text size: 1rem is normally 16px. */
+:root {
+  --page: #FAFAF7;
+  --card: #FFFFFF;
+  --text: #3B2A20;
+  --muted: #6B5B4E;
+  --border: #EADFD0;
+  --olive: #4E7A22;
+  --olive-dark: #36561A;
+  --olive-pale: #EEF4E4;
+  --teal: #3E7C8C;
+  --mustard: #E9B44C;
+
+  /* Type scale: size / line height */
+  --size-title: 2.25rem;   --line-title: 2.5rem;     /* 36/40 */
+  --size-heading: 1.5rem;  --line-heading: 1.9375rem; /* 24/31 */
+  --size-body: 1rem;       --line-body: 1.625rem;    /* 16/26 */
+  --size-small: 0.8125rem; --line-small: 1.25rem;    /* 13/20 */
+
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+
+  --radius: 1.125rem;       /* 18px: panels and cards */
+  --radius-small: 1rem;     /* 16px: buttons and fields */
+  --page-width: 85rem;      /* 1360px: the widest the content gets */
+  --column-gap: clamp(2rem, 5vw, 6rem); /* clamp(smallest, ideal, biggest); 5vw = 5% of the screen width */
+  --header-height: 5rem;
+}
+
+/* ---------- Basics ---------- */
+
+/* border-box: an element's width includes its padding and border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: var(--size-body);
+  line-height: var(--line-body);
+  overflow-wrap: break-word; /* a long word breaks instead of running off a narrow screen */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 5.5rem);
+  line-height: 1.05;
+  font-weight: 900;
+  text-wrap: balance; /* avoids one word alone on the last line */
+}
+
+h2 {
+  font-size: var(--size-heading);
+  line-height: var(--line-heading);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: var(--size-body);
+  line-height: var(--line-body);
+  font-weight: 800;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--olive-dark);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--olive);
+}
+
+/* The ring keyboard users see on the link, field or button they have reached */
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* The shared container: 1.5rem of space each side, and never wider than --page-width */
+.wrap {
+  width: min(100% - 3rem, var(--page-width));
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+  min-height: 2.75rem; /* 44px touch target where the logo is a link */
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.logo-gus {
+  width: 2.25rem;
+}
+
+.logo-name {
+  width: 6rem;
+}
+
+.site-nav {
+  display: none; /* phones: the page is short, so just scroll */
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  margin-bottom: 5px; /* room for the bottom edge */
+  padding: 0.5rem 1.25rem;
+  background: var(--olive);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: var(--radius-small);
+  box-shadow: 0 5px 0 var(--olive-dark);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: #FFFFFF;
+}
+
+/* While pressed: move down 3px and shrink the edge by 3px, so the bottom stays still */
+.button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--olive-dark);
+}
+
+.button-outline,
+.button-outline:hover {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+.button-outline:active {
+  box-shadow: 0 0 0 var(--border);
+}
+
+/* ---------- Hero: fills the first screen ---------- */
+.hero {
+  display: grid;
+  gap: var(--space-m);
+  align-content: center;
+  padding-bottom: var(--space-l);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.lead {
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.actions .button {
+  padding-inline: 1rem; /* keeps both side by side on a 360px phone */
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--size-small);
+  line-height: var(--line-small);
+}
+
+.gus-panel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  background: var(--olive-pale);
+  border-radius: var(--radius);
+}
+
+.gus {
+  width: 12rem; /* the SVG file contains its own animation and shadow */
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: var(--space-l);
+}
+
+.band {
+  background: var(--card);
+  border-block: 2px solid var(--border);
+}
+
+/* ---------- How it works ----------
+   counter-reset and counter-increment let CSS count the list items,
+   and ::before draws each number in its tile. */
+.steps {
+  display: grid;
+  gap: var(--space-m);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 3rem;
+  padding-left: 4rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--olive-pale);
+  color: var(--olive-dark);
+  border-radius: 0.875rem;
+  font-size: var(--size-heading);
+  font-weight: 900;
+}
+
+.steps p {
+  color: var(--muted);
+}
+
+/* ---------- What you can track ---------- */
+.track {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* flex-wrap moves the text underneath when there isn't 10rem of room beside Gus,
+   for example on a phone zoomed to 200% */
+.track-intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  align-items: center;
+}
+
+.track-intro img {
+  width: 6rem;
+}
+
+.track-intro div {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.track-intro p {
+  margin-top: var(--space-xs);
+  color: var(--muted);
+}
+
+/* As many columns as fit: at least 7.75rem each (room for "Heartburn"),
+   at least 30% (so never more than three), and never wider than the card */
+.track-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.75rem, 30%)), 1fr));
+  gap: var(--space-s) 0.75rem;
+  margin: 0;
+  padding: var(--space-m);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-bottom-width: 5px;
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.track-list li {
+  display: flex;
+  flex-wrap: wrap; /* the word drops under its icon if the space is tiny */
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+}
+
+.track-list img {
+  width: 2rem;
+}
+
+/* ---------- Private by design ---------- */
+.private {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+  padding: var(--space-m);
+  background: var(--text);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+}
+
+.private-icon {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 1rem;
+  background: var(--olive);
+  border-radius: var(--radius-small);
+}
+
+.private p {
+  margin-top: 0.25rem;
+  color: var(--border);
+}
+
+/* ---------- Waitlist ---------- */
+.join {
+  background: var(--olive-pale);
+}
+
+.join-inner {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.join-inner h2 + p {
+  margin-top: var(--space-xs);
+}
+
+.join form {
+  display: grid;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 36rem;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-weight: 800;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--muted);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+.join .small a {
+  display: inline-block;
+  padding-block: 0.75rem; /* 44px touch target */
+}
+
+/* ---------- Long text: the privacy notice ---------- */
+.prose {
+  padding-block: var(--space-m) var(--space-xl);
+}
+
+/* Short lines are easier to read. The text stays lined up with the logo. */
+.prose > * {
+  max-width: 44rem;
+}
+
+.prose h1 {
+  font-size: var(--size-title);
+  line-height: var(--line-title);
+}
+
+.prose h2 {
+  margin-top: var(--space-l);
+  font-size: var(--size-heading);
+  line-height: var(--line-heading);
+}
+
+.prose h3 {
+  margin-top: var(--space-m);
+}
+
+.prose p,
+.prose ul {
+  margin-block: var(--space-xs) 0;
+}
+
+.prose h1 + p {
+  margin-top: var(--space-s);
+}
+
+.prose p + p {
+  margin-top: var(--space-s);
+}
+
+.prose a {
+  display: inline-block;
+  padding-block: 0.6875rem; /* 44px touch target */
+}
+
+.prose ul {
+  padding-left: var(--space-m);
+}
+
+.prose li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Unfinished facts: highlighted so they can't be missed before publishing */
+mark {
+  padding-inline: 0.25rem;
+  background: var(--mustard);
+  color: var(--text);
+  border-radius: 0.25rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: grid;
+  gap: var(--space-s);
+  padding-block: var(--space-m);
+  color: var(--muted);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44px touch target */
+}
+
+/* ---------- Tablets and up: 700px ----------
+   Everything above is for phones. These rules are added when there is more room. */
+@media (min-width: 43.75rem) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .site-nav a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .site-nav a:not(.button):hover {
+    text-decoration: underline;
+  }
+
+  .site-nav .button {
+    min-height: 2.75rem;
+    margin-bottom: 3px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+
+  .steps li {
+    padding: 4rem 0 0;
+  }
+
+  .track {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .private {
+    padding: var(--space-l);
+  }
+
+  .join form {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .join form .button {
+    margin-bottom: 0;
+  }
+
+  .join form .small {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: var(--space-m);
+  }
+}
+
+/* ---------- Wide screens: 900px ---------- */
+@media (min-width: 56.25rem) {
+  h2 {
+    font-size: var(--size-title);
+    line-height: var(--line-title);
+    font-weight: 900;
+  }
+
+  /* Header + hero fill the first screen, and can grow if the content needs more */
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--column-gap);
+    align-items: center;
+    /* svh = the visible height of the screen; 100svh is all of it */
+    min-height: calc(100svh - var(--header-height));
+    padding-block: var(--space-s) var(--space-l);
+  }
+
+  .gus-panel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-height: 65svh;
+  }
+
+  /* The file has empty space above Gus, so full height makes Gus about 80% of
+     the panel, and moving the image up 7% centres Gus. */
+  .gus {
+    position: absolute;
+    inset: -7% 0 auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .intro {
+    gap: var(--space-m);
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .track {
+    gap: var(--column-gap);
+  }
+
+  .join-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--column-gap);
+    align-items: center;
+  }
+}
+
+/* ---------- Motion: only for people who haven't asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+}
